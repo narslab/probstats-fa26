@@ -31,5 +31,5 @@ All submissions are via Gradescope.
 | LAB 8 | Tue, Nov 17 | **Wed, Nov 18 — 11:59pm** |
 | PS 9  | Tue, Dec 1  | **Wed, Dec 9 — 11:59pm**  |
 | LAB 9 | Tue, Dec 1  | **Wed, Dec 9 — 11:59pm**  |
-| PS 10  | Tue, Dec 8 | **Wed, Dec 9 — 11:59pm**  |
-| LAB 10 | Tue, Dec 8 | **Wed, Dec 9 — 11:59pm**  |
+| PS 10  | Tue, Dec 8 | **Wed, Dec 16 — 11:59pm**  |
+| LAB 10 | Tue, Dec 8 | **Wed, Dec 16 — 11:59pm**  |
