@@ -137,3 +137,7 @@ $main-max-width: 1200px;
   @include btn-color($white, #ae440f);
 } 
 
+.btn-project {
+  @include btn-color($white, #1565C0);
+}
+

@@ -1,763 +1,308 @@
 \documentclass[11pt,twoside]{article}
-\usepackage{etex}
 
-\raggedbottom
-
-%geometry (sets margin) and other useful packages
 \usepackage{geometry}
-\geometry{top=1in, left=1in,right=1in,bottom=1in}
- \usepackage{graphicx,booktabs,calc}
- 
-\usepackage{listings}
-\usepackage{float}
-
-
-% Marginpar width
-%Marginpar width
-\newcommand{\pts}[1]{\marginpar{ \small\hspace{0pt} \textit{[#1]} } } 
-\setlength{\marginparwidth}{.5in}
-%\reversemarginpar
-%\setlength{\marginparsep}{.02in}
-
- 
-%\usepackage{cmbright}lstinputlisting
-%\usepackage[T1]{pbsi}
-
-
-\usepackage{chngcntr,mathtools}
-\counterwithin{figure}{section}
-\numberwithin{equation}{section}
-
-%\usepackage{listings}
-
-%AMS-TeX packages
-\usepackage{amssymb,amsmath,amsthm} 
-\usepackage{bm}
-\usepackage[mathscr]{eucal}
-\usepackage{colortbl}
-\usepackage{color}
-
-
-\usepackage{subfig,hyperref,enumerate,polynom,polynomial}
-\usepackage{multirow,minitoc,fancybox,array,multicol}
+\geometry{top=0.8in, left=0.9in, right=0.9in, bottom=0.8in}
+\usepackage{graphicx,booktabs,array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
 
 \definecolor{slblue}{rgb}{0,.3,.62}
-\hypersetup{
-    colorlinks,%
-    citecolor=blue,%
-    filecolor=blue,%
-    linkcolor=blue,
-    urlcolor=slblue
-}
+\hypersetup{colorlinks, linkcolor=blue, urlcolor=slblue}
 
-%%%TIKZ
-\usepackage{tikz}
-
-\usepackage{pgfplots}
-\pgfplotsset{compat=newest}
-
-\usetikzlibrary{arrows,shapes,positioning}
-\usetikzlibrary{decorations.markings}
-\usetikzlibrary{shadows}
-\usetikzlibrary{patterns}
-%\usetikzlibrary{circuits.ee.IEC}
-\usetikzlibrary{decorations.text}
-% For Sagnac Picture
-\usetikzlibrary{%
-    decorations.pathreplacing,%
-    decorations.pathmorphing%
-}
-
-\tikzstyle arrowstyle=[black,scale=2]
-\tikzstyle directed=[postaction={decorate,decoration={markings,
-    mark=at position .65 with {\arrow[arrowstyle]{stealth}}}}]
-\tikzstyle reverse directed=[postaction={decorate,decoration={markings,
-    mark=at position .65 with {\arrowreversed[arrowstyle]{stealth};}}}]
-\tikzstyle dir=[postaction={decorate,decoration={markings,
-    mark=at position .98 with {\arrow[arrowstyle]{latex}}}}]
-\tikzstyle rev dir=[postaction={decorate,decoration={markings,
-    mark=at position .98 with {\arrowreversed[arrowstyle]{latex};}}}]
-
-\usepackage{ctable}
-
-%
-%Redefining sections as problems
-%
-\makeatletter
-\newenvironment{exercise}{\@startsection 
-	{section}
-	{1}
-	{-.2em}
-	{-3.5ex plus -1ex minus -.2ex}
-    	{1.3ex plus .2ex}
-    	{\pagebreak[3]%forces pagebreak when space is small; use \eject for better results
-	\large\bf\noindent{Exercise 1.\hspace{-1.5ex} }
-	}
-	}
-	%{\vspace{1ex}\begin{center} \rule{0.3\linewidth}{.3pt}\end{center}}
-	%\begin{center}\large\bf \ldots\ldots\ldots\end{center}}
-\makeatother
-
-%
-%Fancy-header package to modify header/page numbering 
-%
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-%\addtolength{\headwidth}{\marginparsep} %these change header-rule width
-%\addtolength{\headwidth}{\marginparwidth}
-%\fancyheadoffset{30pt}
-%\fancyfootoffset{30pt}
 \fancyhead[LO,RE]{\small Oke}
-\fancyhead[RO,LE]{\small Page \thepage} 
-\fancyfoot[RO,LE]{\small Final Project: Solar} 
-\fancyfoot[LO,RE]{\small \scshape CEE 260/MIE 273} 
-\cfoot{} 
-\renewcommand{\headrulewidth}{0.1pt} 
+\fancyhead[RO,LE]{\small Page \thepage}
+\fancyfoot[RO,LE]{\small Final Project: Solar}
+\fancyfoot[LO,RE]{\small \scshape CEE 260/MIE 273}
+\cfoot{}
+\renewcommand{\headrulewidth}{0.1pt}
 \renewcommand{\footrulewidth}{0.1pt}
-%\setlength\voffset{-0.25in}
-%\setlength\textheight{648pt}
 
-
-\usepackage{paralist}
-
-\newcommand{\osn}{\oldstylenums}
-\newcommand{\lt}{\left}
-\newcommand{\rt}{\right}
-\newcommand{\pt}{\phantom}
-\newcommand{\tf}{\therefore}
-\newcommand{\?}{\stackrel{?}{=}}
-\newcommand{\fr}{\frac}
-\newcommand{\dfr}{\dfrac}
-\newcommand{\ul}{\underline}
-\newcommand{\tn}{\tabularnewline}
-\newcommand{\nl}{\newline}
-\newcommand\relph[1]{\mathrel{\phantom{#1}}}
-\newcommand{\cm}{\checkmark}
-\newcommand{\ol}{\overline}
-\newcommand{\rd}{\color{red}}
-\newcommand{\bl}{\color{blue}}
-\newcommand{\pl}{\color{purple}}
-\newcommand{\og}{\color{orange!90!black}}
-\newcommand{\gr}{\color{green!40!black}}
 \newcommand{\nin}{\noindent}
-\newcommand{\la}{\lambda}
-\renewcommand{\th}{\theta}
-\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
-            \node[shape=circle,draw,thick,inner sep=1pt] (char) {\small #1};}}
-
-\newcommand{\bc}{\begin{compactenum}[\quad--]}
-\newcommand{\ec}{\end{compactenum}}
-
-\newcommand{\n}{\\[2mm]}
-%% GREEK LETTERS
-\newcommand{\al}{\alpha}
-\newcommand{\gam}{\gamma}
-\newcommand{\eps}{\epsilon}
-\newcommand{\sig}{\sigma}
-
-\newcommand{\p}{\partial}
-\newcommand{\pd}[2]{\frac{\partial{#1}}{\partial{#2}}}
-\newcommand{\dpd}[2]{\dfrac{\partial{#1}}{\partial{#2}}}
-\newcommand{\pdd}[2]{\frac{\partial^2{#1}}{\partial{#2}^2}}
-\newcommand{\mr}{\mathbb{R}}
-\newcommand{\xs}{x^{*}}
-\newenvironment{solution}
-{\medskip\par\quad\quad\begin{minipage}[c]{.8\textwidth}\gr}{\medskip\end{minipage}}
-
-
-\pgfmathdeclarefunction{poiss}{1}{%
-  \pgfmathparse{(#1^x)*exp(-#1)/(x!)}%
-  }
-
-\pgfmathdeclarefunction{gauss}{2}{%
-  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
-}
-
-\pgfmathdeclarefunction{expo}{2}{%
-  \pgfmathparse{#1*exp(-#1*#2)}%
-}
-
-\usetikzlibrary{math}
-
-% https://tex.stackexchange.com/questions/461758/asymmetric-distribution-gauss-curve
-\tikzmath{%
-  function h1(\x, \lx) { return (9*\lx + 3*((\lx)^2) + ((\lx)^3)/3 + 9); };
-  function h2(\x, \lx) { return (3*\lx - ((\lx)^3)/3 + 4); };
-  function h3(\x, \lx) { return (9*\lx - 3*((\lx)^2) + ((\lx)^3)/3 + 7); };
-  function skewnorm(\x, \l) {
-    \x = (\l < 0) ? -\x : \x;
-    \l = abs(\l);
-    \e = exp(-(\x^2)/2);
-    return (\l == 0) ? 1 / sqrt(2 * pi) * \e: (
-      (\x < -3/\l) ? 0 : (
-      (\x < -1/\l) ? \e / (8 * sqrt(2 * pi)) * h1(\x, \x*\l) : (
-      (\x <  1/\l) ? \e / (4 * sqrt(2 * pi)) * h2(\x, \x*\l) : (
-      (\x <  3/\l) ? \e / (8 * sqrt(2 * pi)) * h3(\x, \x*\l) : (
-      sqrt(2/pi) * \e)))));
-  };
-}
-
-\def\cdf(#1)(#2)(#3){0.5*(1+(erf((#1-#2)/(#3*sqrt(2)))))}%
-% to be used: \cdf(x)(mean)(variance)
-
-\DeclareMathOperator{\CDF}{cdf}
-\tikzset{
-    declare function={
-        normcdf(\x,\m,\s)=1/(1 + exp(-0.07056*((\x-\m)/\s)^3 - 1.5976*(\x-\m)/\s));
-    }
-}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newcommand{\nmfr}[3]{\Phi\left(\frac{{#1} - {#2}}{#3}\right)}
-
-\usepackage[most]{tcolorbox}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-
-% Define custom colors
-
-\definecolor{headerblue}{RGB}{44,62,80}
-\definecolor{accentorange}{RGB}{243,156,18}
-\definecolor{infoboxblue}{RGB}{232,244,248}
-\definecolor{warningyellow}{RGB}{255,243,205}
-\definecolor{successgreen}{RGB}{212,237,218}
-\definecolor{lightgray}{RGB}{248,249,250}
-
-
-
-% Custom boxes
- 
- 
- 
- 
-% Custom boxes
-\newtcolorbox{infobox}{
-    colback=infoboxblue,
-    colframe=blue!50!black,
-    boxrule=2pt,
-    arc=3mm,
-    left=5pt,
-    right=5pt,
-    top=5pt,
-    bottom=5pt
-}
-
-\newtcolorbox{warningbox}{
-    colback=warningyellow,
-    colframe=orange!80!black,
-    boxrule=2pt,
-    arc=3mm,
-    left=5pt,
-    right=5pt,
-    top=5pt,
-    bottom=5pt
-}
-
-\newtcolorbox{successbox}{
-    colback=successgreen,
-    colframe=green!60!black,
-    boxrule=2pt,
-    arc=3mm,
-    left=5pt,
-    right=5pt,
-    top=5pt,
-    bottom=5pt
-}
-
-\newtcolorbox{procedurebox}{
-    colback=lightgray,
-    colframe=gray!50!black,
-    boxrule=1pt,
-    arc=3mm,
-    left=5pt,
-    right=5pt,
-    top=5pt,
-    bottom=5pt
-}
-
-\newtcolorbox{calculationbox}{
-    colback=gray!10,
-    colframe=black,
-    boxrule=1pt,
-    arc=2mm,
-    left=10pt,
-    right=10pt,
-    top=5pt,
-    bottom=5pt,
-    fontupper=\ttfamily\small
-}
-
+\newcommand{\dg}{$^\circ$}
+\setlist{itemsep=1pt, topsep=3pt, parsep=0pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
 
 \begin{document}
-
-\lstset{language=C++,
-                basicstyle=\tiny\ttfamily,
-                keywordstyle=\color{blue}\ttfamily,
-                stringstyle=\color{red}\ttfamily,
-                commentstyle=\color{gray}\ttfamily,
-                morecomment=[l][\color{gray}]{\#}
-}
-
-
 \thispagestyle{empty}
 
-
-\nin{\LARGE Final Project (Option A): Solar Panel Angle {\gr }}\hfill{\bf Prof. Oke}
+\nin{\LARGE Final Project: Solar Panel Angle}\hfill{\bf Prof. Oke}
 
 \medskip\hrule\medskip
 
 \nin {\small CEE 260/MIE 273: Probability \& Statistics in Civil Engineering
-\hfill\textit{ 12.6.2025}}
+\hfill\textit{12.1.2026}}
 
-\tableofcontents
+\bigskip
+\nin{\it Report, notebook and slides are due on Sunday, December 20, 2026 at 11:59 PM. Presentations will be held in class on Monday, December 21 (1:00 to 3:00 PM).}
 
- 
- 
+\section{Overview}
 
+In this project, you will find the tilt angle at which a small solar panel produces the most current, and you will use linear regression to model how the current changes with the angle.
+You will work in a group of 5 to 6 students.
+Each group will receive a kit with everything needed to take the measurements.%, and I will announce on Canvas when the kits will be handed out in class.
 
- 
-% % Title page
-% \begin{center}
-%     {\Huge \textbf{Solar Panel Angle Optimization Study}}\\[0.3cm]
-%     {\Large Linear Regression Project --- Renewable Energy Engineering}\\[0.5cm]
-%     \rule{\textwidth}{3pt}\\[0.3cm]
-%     {\large \textbf{Group Members:} \underline{\hspace{8cm}}}\\[0.2cm]
-%     {\large \textbf{Date:} \underline{\hspace{3cm}}}
-% \end{center}
+Most of your grade (90\%) will be based on what you present in class.
+The remaining 10\% is for a short written report, which will be checked for completeness.
+Everything must be submitted by the deadline above so that all the presentations can be run from one computer the next day.
+\textbf{Late submissions will not be graded.}
 
-\section{Project Overview}
+\section{Background}
 
-\textbf{Objective:} Determine the optimal tilt angle for solar panel installation by measuring power output at different angles, then use linear regression to model the relationship between angle and energy production.
+\begin{minipage}[c]{0.60\textwidth}
+\setlength{\parskip}{4pt}
+The tilt angle, $\theta$, is the angle between the surface of the panel and the ground.
+A panel lying flat has $\theta = 0^\circ$, and a panel standing upright has $\theta = 90^\circ$.
 
-\textbf{Engineering Context:} Solar panel angle optimization is crucial for maximizing energy yield in photovoltaic installations. Civil engineers design mounting structures, environmental engineers assess renewable energy systems, and mechanical engineers develop tracking mechanisms. A poorly angled panel can lose 25--40\% of potential energy production.
-
-\begin{infobox}
-\textbf{What You'll Learn:}
-\begin{itemize}[leftmargin=*]
-    \item How solar panel angle affects power generation
-    \item The relationship between tilt angle and energy output
-    \item Linear regression modeling of trigonometric relationships
-    \item Cost-benefit analysis for solar installations
-    \item Design considerations for fixed vs. adjustable mounting systems
-\end{itemize}
-\end{infobox}
-
-\section{Background: Solar Energy and Angles}
-
-\subsection*{Key Concepts}
-
-\begin{itemize}
-    \item \textbf{Tilt Angle ($\theta$):} The angle between the solar panel surface and the horizontal plane (0° = flat, 90° = vertical)
-
-\item \textbf{Insolation:} The amount of solar radiation received per unit area. Maximum when the panel is perpendicular to the sun's rays.
-
-\item \textbf{Optimal Angle Rule of Thumb:} For fixed installations, optimal tilt angle $\approx$ latitude of location
-\begin{itemize} 
-    \item Amherst, MA latitude: 42.4°N
-    \item Expected optimal angle: $\sim$40--45° for year-round performance
-    \item Varies seasonally: steeper in winter, shallower in summer
-\end{itemize}
-\end{itemize}
-
-
-% \begin{calculationbox}
-% Power Output $\propto \cos(\theta - \theta_{\text{optimal}})$
-
-% Where:
-% • $\theta$ = panel tilt angle from horizontal
-% • $\theta_{\text{optimal}}$ = angle that maximizes output for current sun position
-% • Output decreases as you move away from optimal angle
-% \end{calculationbox}
-
-\subsection*{Why Does Angle Matter?}
-
-Solar panels generate maximum power when sunlight hits them at 90° (perpendicular). As the angle deviates from perpendicular, the effective area receiving direct sunlight decreases, following a cosine relationship.
-
-\section{Materials \& Equipment}
-
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{Provided by Instructor:}
-\begin{compactitem}
-    \item Small solar panel or solar calculator
-    \item Multimeter (voltage measurement)
-    \item   Protractor or angle-measuring app
-\end{compactitem}
+A solar panel produces the most current when it directly faces the sun, so that the sunlight hits it at 90\dg.
+% As you tilt the panel away from that position, less direct sunlight lands on it and the current drops.
+As you tilt the panel away from that position, less direct sunlight lands on it and the current decreases.
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{Bring Your Own:}
-\begin{compactitem}
-    \item Ruler/measuring tape
-    \item Mounting setup (e.g., cardboard, books)
-    \item Laptop for data analysis
-\end{compactitem}
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \draw[very thick] (0,0) -- (4.6,0);
+    \node[below] at (2.3,-0.1) {\small Ground (0\dg)};
+    \draw[blue, very thick] (1.6,0) -- (3.2,2.1);
+    \node[blue, right] at (3.2,2.0) {\small Panel};
+    \draw[red, thick] (2.3,0) arc (0:53:0.7);
+    \node[red, right] at (2.35,0.4) {\small $\theta$};
+    \draw[orange, fill=yellow!80] (0.2,2.2) circle (0.25);
+    \draw[orange, thick, dashed, ->] (0.5,2.1) -- (2.3,1.05);
+\end{tikzpicture}
 \end{minipage}
 
-\vspace{0.3cm}
+% The drop follows a cosine curve:
+The current measured from the panel follows a cosine curve:
+\[ I \approx I_0 + I_1\cos(\theta - \theta_{\max}) \]
+% Here, $I$ is the current from the panel and $\theta_{\max}$ is the tilt angle at which the panel directly faces the sun.
+Here, $I$ is the total current measured from the panel, and $\theta_{\max}$ is the tilt angle at which the panel directly faces the sun.
+The constant $I_0$ is there because some light also reaches the panel from the rest of the sky.
 
-\begin{successbox}
-\textbf{Location Information:} You are conducting this experiment at approximately 42.4°N latitude (Amherst, MA). This will be important for comparing your experimental results to theoretical predictions!
-\end{successbox}
+% The value of $\theta_{\max}$ depends on how high the sun is in the sky.
+% At noon, the height of the sun above the horizon is about 90\dg{} minus your latitude, with an adjustment for the time of year.
+% Amherst is at a latitude of 42.4\dg, so the sun would be about $90^\circ - 42.4^\circ = 47.6^\circ$ above the horizon at noon if there were no adjustment (this is the case in late March and late September).
+% In December, the sun is about 23\dg{} lower than that, which puts it only about 25\dg{} above the horizon.
+% A panel faces the sun directly when its tilt angle is 90\dg{} minus the height of the sun.
+% You should therefore expect your best angle to be somewhere near $90^\circ - 25^\circ = 65^\circ$.
+The value of $\theta_{\max}$ depends on the solar elevation angle, $\alpha$, which is the angle between the horizon and the direction of the sun.
+At noon, $\alpha$ is about 90\dg{} minus your latitude, with an adjustment for the time of year.
+Amherst is at a latitude of 42.4\dg, so $\alpha$ would be about $90^\circ - 42.4^\circ = 47.6^\circ$ at noon if there were no adjustment (this is the case around March 20 and September 22).
+In December, $\alpha$ is about 23\dg{} lower than that, which gives $\alpha \approx 25^\circ$ at noon.
+The sunlight arrives at an angle $\alpha$ above the ground, and the panel faces the sun directly when it is perpendicular to the sunlight.
+This happens when $\theta = 90^\circ - \alpha$.
+You should therefore expect your best angle to be somewhere near $\theta_{\max} \approx 90^\circ - 25^\circ = 65^\circ$.
 
-\section{Experimental Setup}
+Please note that this value will change from group to group.
+The sun moves during the day and from week to week, so a group that measures at 2 PM will not get the same $\theta_{\max}$ as a group that measures at noon.
+You may also come across the rule of thumb that a solar panel should be tilted at an angle equal to the latitude, which would be 42.4\dg{} here.
+That rule gives the best angle for a fixed panel over a whole year, and it will not match what you measure on a single day in December.
 
-\begin{center}
-\textbf{Panel Angle Measurement Convention}\\[0.3cm]
-\begin{tikzpicture}[scale=1.2]
-    % Ground line
-    \draw[very thick] (0,0) -- (6,0);
-    \node[below] at (3,-0.3) {Horizontal (0°)};
-    
-    % Solar panel
-    \draw[blue, very thick] (2,0) -- (4,2);
-    \node[blue, right] at (3.5,1.5) {Solar Panel};
-    
-    % Angle arc
-    \draw[red, thick] (2.5,0) arc (0:45:0.5);
-    \node[red, right] at (2.5,0.3) {$\theta$ (tilt angle)} ;
-    
-    % Sun
-    \draw[orange, fill=yellow!80] (0,3) circle (0.3);
-    \node at (0,3) {\Large $\odot$};
-    
-    % Sun rays
-    \draw[orange, thick, dashed] (0,3) -- (3.5,1.5);
-    \draw[orange, thick, dashed] (0,3) -- (3.7,1.6);
+\section{Materials}
+
+Each group will receive a kit with the following items:
+\begin{itemize}[leftmargin=*]
+    \item A small solar panel with two clip leads (one red, one black)
+    \item A digital multimeter with two test leads
+    \item A protractor
+\end{itemize}
+You will also need to bring something stiff and flat to mount the panel on (a clipboard, a hardcover book or a piece of cardboard will do), a phone for taking photos and keeping time, and a laptop for the analysis.
+Tape is optional, but it helps to keep the panel in place.
+
+\section{Experiment}
+
+The panel needs direct sunlight, so plan to do the experiment outdoors on a clear day.
+I recommend that you measure between 11:30 AM and 12:30 PM, when the sun is at its highest.
+I understand that this window will not work for every group.
+If you have to measure at another time, state the time in your report and explain how you think it affected your result.
+
+\subsection*{Setting up the multimeter}
+
+You will use the multimeter to measure the current coming out of the panel.
+Set it up as follows:
+
+\begin{minipage}[t]{0.50\textwidth}
+\vspace{0pt}
+\setlength{\parskip}{4pt}
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item Plug the black test lead into the socket labeled \textbf{COM} and the red test lead into the socket labeled \textbf{V$\Omega$mA}. Leave the socket labeled 10A empty.
+    \item Turn the dial from OFF to \textbf{200m} in the section marked \textbf{A} (this is the DC current section, on the right side of the dial). The number on the display is now the current in milliamps (mA).
+    \item Clip the red lead of the panel to the metal tip of the red probe, and the black lead of the panel to the metal tip of the black probe.
+    \item Check that it works. In the sun, the reading should be well above zero, and it should fall to almost zero when you cover the panel with your hand. If there is a minus sign in front of the reading, the clips are swapped.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{2pt}
+\centering
+\begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=4.1cm]{multimeter.jpg}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}, every node/.style={font=\scriptsize, anchor=west, align=left, inner sep=1.5pt}]
+        \draw[red, very thick] (0.79,0.427) ellipse (0.085 and 0.028);
+        \draw[red, thick] (0.875,0.427) -- (1.05,0.50);
+        \node at (1.05,0.50) {\textbf{Step 2:} turn the\\dial to 200m};
+        \draw[red, thick, fill=red] (0.75,0.305) circle (0.008);
+        \draw[red, thick] (0.75,0.305) -- (1.05,0.335);
+        \node at (1.05,0.335) {10A socket:\\leave empty};
+        \draw[red, thick] (0.96,0.205) -- (1.05,0.19);
+        \node at (1.05,0.19) {\textbf{Step 1:} red lead\\in V$\Omega$mA};
+        \draw[red, thick] (0.96,0.115) -- (1.05,0.055);
+        \node at (1.05,0.055) {\textbf{Step 1:} black\\lead in COM};
+    \end{scope}
 \end{tikzpicture}
-\end{center}
 
-\begin{procedurebox}
-\textbf{Setup Instructions:}
-\begin{compactenum}
-    % \item \textbf{For Indoor Testing:} Position lamp 1 meter directly above the panel location (measure carefully!)
-    % \item \textbf{For Outdoor Testing:} 
-    \item Work between 11am--1pm when sun angle is most consistent; face panel toward the sun
-    \item Create adjustable mount using cardboard, books, or provided stand
-    \item Use protractor to measure angle accurately ($\pm$2° precision)
-    \item Connect Drok USB tester to solar panel USB jack
-    \item Keep all setup parameters constant except tilt angle
-\end{compactenum}
-\end{procedurebox}
-
-\begin{warningbox}
-\textbf{$\triangleright$ Critical Controls:}
-\begin{compactitem}
-    \item \textbf{Indoor:} Do NOT move lamp or change bulb brightness
-    \item \textbf{Outdoor:} Complete all measurements within 30 minutes
-    \item \textbf{Both:} Keep panel orientation (compass direction) constant
-    \item \textbf{Both:} Ensure no shadows fall on the panel during any measurement
-    \item \textbf{Both:} Allow 30 seconds for voltage to stabilize before recording
-\end{compactitem}
-\end{warningbox}
-
-\section{Experimental Procedure}
-
-\subsection*{Calibration Phase}
-\begin{compactenum} 
-    \item Set up your light source and measurement area
-    \item Position panel at 45° as a test
-    \item Verify multimeter is reading voltage correctly (should see 0.5--6V depending on panel)
-    \item Practice adjusting angle and verifying with protractor
-\end{compactenum}
-
-\subsection*{Data Collection Phase}
-\begin{compactenum} 
-    \item \textbf{Start by testing the following angles:} 0°, 15°, 30°, 45°, 60°, 75°, 90°
-    \item For each angle:
-        \begin{itemize}
-            \item Carefully adjust panel to target angle
-            \item Verify angle with protractor
-            \item Wait 30 seconds for voltage stabilization
-            \item Record voltage reading (to nearest 0.01V)
-            \item Take 3 measurements per angle
-        \end{itemize}
-    \item Test additional angles near your predicted optimal angle (e.g., 35°, 40°, 50°, 55°) for better resolution
-    \item Aim for at least \textbf{10 data points}
-\end{compactenum}
-
-% \begin{infobox}
-% \textbf{Pro Tip:} Calculate power output if your panel specifications are available:\\
-% Power (mW) = Voltage (V) $\times$ Current (mA)\\
-% Otherwise, voltage alone is sufficient as a proxy for power output.
-% \end{infobox}
-
-
-\section{Data Collection}
-Use the template available on the \href{https://docs.google.com/spreadsheets/d/1xzCwlZFZiuBnjWweli-kPffb8hIk4uqAKPxgxIRLT9U/edit?usp=sharing}{Google Drive} to aid this effort.
-Also record your test conditions.
+\smallskip
+{\small\it Figure 1: Steps 1 and 2. The dial in this photo is still at OFF.}
+\end{minipage}
 
 \medskip
+While the dial is in the A section, do not touch the probes to anything other than the panel leads.
+Please turn the dial back to OFF when you are done, so that the battery lasts.
+If you get no reading at all in direct sun, or if the display shows a single ``1'' on the left side (which means the current is above 200 mA), email the TA.
 
-\noindent \textbf{Test Conditions:}\\
-Testing Location: $\square$ Indoor (lamp) \quad $\square$ Outdoor (sun)\\
-Date: \underline{\hspace{2cm}} \quad Start Time: \underline{\hspace{1.5cm}} \quad End Time: \underline{\hspace{1.5cm}}\\
-Weather conditions: \underline{\hspace{3cm}} \quad Temperature: \underline{\hspace{1.5cm}}°F\\
-Light Source Distance (indoor): \underline{\hspace{2cm}} cm\\
-Panel Orientation (compass): \underline{\hspace{3cm}} (e.g., facing South)
+\subsection*{Positioning the panel}
 
-\vspace{0.5cm}
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item Lay the panel flat on your backing. The panel is small, so the backing is what you will actually hold and measure. If you have tape, you can use it to hold the panel in place. Otherwise, hold the panel by its edges so that your fingers do not cover it.
+    \item Set the backing on a level surface, such as a table or a ledge, and turn it until the panel faces the sun. An easy way to check this is to stand a pen upright next to the panel. The shadow of the pen should point straight back, away from the front of the panel.
+    \item To tilt the panel, lift the edge of the backing that is farther from the sun and keep the near edge resting on the surface. Use the protractor to measure the angle between the surface and the backing. This is your tilt angle $\theta$.
+\end{enumerate}
 
-\begin{table}[h]
-\centering
+\subsection*{Taking the measurements}
+
+% You will measure the current at ten tilt angles: 0\dg, 10\dg, 20\dg, 30\dg, 40\dg, 50\dg, 60\dg, 70\dg, 80\dg{} and 90\dg.
+You will measure the current at 19 tilt angles, every 5\dg{} from 0\dg{} to 90\dg{} (0\dg, 5\dg, 10\dg, \ldots, 90\dg).
+At each angle, hold the panel still for about 5 seconds and then write down the current to the nearest 0.1 mA.
+
+You need three readings at each angle.
+Collect them by going through the angles three times: from 0\dg{} up to 90\dg, then from 90\dg{} back down to 0\dg, and then up to 90\dg{} once more.
+This way, any slow change in the sunlight is spread across all of the angles.
+Try to finish all three passes within 30 minutes, since the sun keeps moving.
+Keep the panel facing the same direction throughout, and make sure that no shadow (including your own) falls on it.
+If a cloud covers the sun, wait for it to pass before you continue.
+
+Record your readings in a table like the one below. The notebook has the same table.
+
+\begin{center}
 \small
-\begin{tabular}{|c|c|c|c|c|c|c|}
+\begin{tabular}{|c|c|c|c|c|}
 \hline
-\textbf{Angle} & \textbf{Trial 1} & \textbf{Trial 2} & \textbf{Trial 3} & \textbf{Average} & \textbf{Light} & \textbf{cos(angle)} \\
-\textbf{(deg)} & \textbf{Voltage (V)} & \textbf{Voltage (V)} & \textbf{Voltage (V)} & \textbf{Voltage (V)} & \\
+\textbf{Angle (deg)} & \textbf{Trial 1 (mA)} & \textbf{Trial 2 (mA)} & \textbf{Trial 3 (mA)} & \textbf{Average (mA)} \\
 \hline
-0 & & & & & & 1.000 \\
-\hline
-15 & & & & & & 0.966 \\
-\hline
-30 & & & & & & 0.866 \\
-\hline
-\rowcolor{green!20}
-45 & & & & & & 0.707 \\
-\hline
-60 & & & & & & 0.500 \\
-\hline
-75 & & & & & & 0.259 \\
-\hline
-90 & & & & & & 0.000 \\
-\hline
-& & & & & & \\
-\hline
-& & & & & & \\
-\hline
-& & & & & & \\
-\hline
+0 & & & & \\ \hline
+% 10 & & & & \\ \hline
+5 & & & & \\ \hline
+$\vdots$ & & & & \\ \hline
+90 & & & & \\ \hline
 \end{tabular}
-\end{table}
+\end{center}
 
+Before you leave, write down the date, the start and end times, the location and the sky conditions.
+Also take a photo of your group doing the experiment, because it has to appear in your slides.
 
-\vspace{0.3cm}
+% Two people can take the measurements, but it goes much more smoothly with four: one person holds the panel, one measures the angle, one reads the multimeter and one records the numbers.
 
-\begin{calculationbox}
-Observed Maximum Output:
-• Angle with highest voltage: \_\_\_\_\_ degrees
-• Maximum voltage measured: \_\_\_\_\_ V
-• Theoretical optimal angle ($\approx$ latitude): 42.4$^\circ$
-• Difference from theoretical: \_\_\_\_\_ degrees
-\end{calculationbox}
+\section{Analysis}
 
-\section{Data Analysis Requirements}
+A notebook template for the analysis is going to be posted on Canvas.
+Type your readings into the first code cell and run all the cells.
+The notebook will compute the average current at each angle, fit the models described below, and save the plots as image files that you can place in your slides.
+You do not need to write any code yourself, but you are expected to understand what each model is doing and to be able to explain it.
 
+% \textbf{Model A (straight line).}
+% The first model is the usual least-squares regression line, $y = \beta_0 + \beta_1 x$, where $y$ is the average current in mA and $x$ is the tilt angle in degrees.
+% You will fit this model twice.
+% The first fit uses all ten angles.
+% The second fit uses only the angles from 0\dg{} to 40\dg, where the current is still rising steadily.
+% Compare the two fits, and note how much better the line describes the smaller range than the full range.
+\textbf{Model A (simple linear fit).}
+The first model is the usual least-squares regression line, $y = \beta_0 + \beta_1 x$, where $y$ is the average current in mA and $x$ is the tilt angle in degrees.
+Fit this model using only the angles from 0\dg{} to 40\dg, where the current is still increasing steadily.
 
-\subsection{Create Scatter Plot}
-Plot \textbf{Angle} on x-axis vs. \textbf{Average Voltage (V)} on y-axis
-\begin{compactitem}
-    \item Include all data points from your experiment\footnote{To improve your results, you may also focus on the \textbf{``linear region''} of your data (angles from 20° to 60°) where the relationship is approximately linear.
-    This is not absolutely necessary.}
-    \item Label axes clearly with units
-    \item Add descriptive title
-\end{compactitem}
+% \textbf{Model B (transformed).}
+% Take a look at the residual plot for Model A. If the residuals follow a curve, then a straight line is not a good description of your data.
+\textbf{Model B (transformed fit).}
+Now fit the same linear model to all of your angles from 0\dg{} to 90\dg, and take a look at the residual plot. If the residuals follow a curve, then a straight line is not a good description of your data over the full range.
+As we discussed in Lecture 7B, a transformation can turn a curved relationship into a linear one.
+Here, the physics tells us which transformation to use: we replace the tilt angle with $x' = \cos(\theta - \theta_{\max})$ and fit $y = \beta_0 + \beta_1 x'$.
+Since $\theta_{\max}$ is not known ahead of time, the notebook tries every whole angle from 0\dg{} to 90\dg{} and keeps the one that gives the highest $R^2$.
+You should also note the tilt angle at which your average current was highest, and check that it is close to the value of $\theta_{\max}$ from the notebook.
 
-%
-\subsection{Linear Regression Analysis}
-Calculate the least-squares regression line: $y = \beta_0 + \beta_1 x $ where:
-\begin{compactitem}
-    \item $y$ = voltage (V)
-    \item $x$ = tilt angle (degrees)
-      \item $\beta_0$ = $y$-intercept (baseline voltage)  
-    \item $\beta_1$ = slope (voltage change per degree)
-\end{compactitem}
+For each fit, you should report the regression equation (the slope and the intercept, with their units), the coefficient of determination $R^2$ and the p-value of the slope.
+State in words what the slope means (for Model A, this is how much the current changes for each degree of tilt), and whether the slope is statistically significant at the 0.05 level.
+You should also show the scatter plot with the fitted line, and the plot of the residuals against the predicted values.
+% Finally, compare the two models. Which one fits your data better, and how do the $R^2$ values and the residual plots support your answer?
+Finally, compare the linear fit and the transformed fit on all angles. Which one fits your data better, and how do the $R^2$ values and the residual plots support your answer?
+Report your value of $\theta_{\max}$ and the angle with your highest reading as well.
 
-\begin{calculationbox}
-Report the following:
-• Regression equation: y =  \_\_\_\_\_ + \_\_\_\_\_ x 
-• Slope: \_\_\_\_\_ V/degree
-• Intercept: \_\_\_\_\_ V
-• Correlation coefficient (r): \_\_\_\_\_
-• Coefficient of determination (R²): \_\_\_\_\_
-\end{calculationbox}
+\section{What to Submit}
 
-\subsection{Plot Regression Line}
-Add your regression line to the scatter plot created in step 1
+There are three things to submit, and all of them are due by \textbf{Sunday, December 20 at 11:59 PM}.
+Submission instructions will be posted on Canvas.
 
-\subsection{Residual Analysis}
-Create a residual plot (residuals vs. predicted values) to check if linear model is appropriate
+\subsection*{Report}
 
-
-
-% \begin{infobox}
-% \textbf{Note:} While the physical relationship is cosine-based, we're practicing linear regression by focusing on a portion of the curve. In real engineering, you'd use the appropriate model for the phenomenon, but linear approximations are useful for specific operating ranges!
-% \end{infobox}
-
-\section{Discussion Questions}
-
-\subsection{Part A: Statistical Analysis {\it (Answer all questions: Q1--Q5)} }
-\begin{enumerate}
-
-\item What angle produced the maximum power output in your experiment? How close is this to the theoretical optimal angle ($\approx$ 42.4° for Amherst)?
-
-\item Interpret the slope of your linear regression. What does it tell you about how voltage changes with angle in your tested range?
-
-\item The p-values of the model coefficients (slope and intercept) indicate their respective statistical significance.
-\item What are the p-values for your slope and intercept? Are they statistically significant at the 0.05 level? Explain what this means in the context of your experiment.
-
-\item What is your $R^2$ value for the linear model? Is the linear approximation appropriate for your selected angle range? Support with evidence from your residual plot.
-
-
-\end{enumerate}
-\subsection{Part 2: Experimental Design {\it (Answer Q6 AND either Q7 or Q8)} }
-\begin{enumerate}[resume]
-\item What were the three most significant sources of error in your experiment? How did you minimize them?
-
-\item Calculate the absolute percent difference between your optimal angle and the theoretical optimal (latitude):
-\[\text{\% difference} = \frac{|\text{experimental} - \text{theoretical}|}{\text{theoretical}} \times 100\%\]
-
-\item Your panel produced maximum output at angle $\theta_{\text{opt}}$. Calculate the power loss 
-at $\theta_{\text{opt}} \pm 10^{\circ}$:
-\[\text{\% loss} = \frac{V_{\theta_{\text{opt}}} - V_{\theta_{\text{opt}} \pm 10^{\circ}}}{V_{\text{max}}} \times 100\%\]
-This tells you how forgiving the optimal angle is!
-
+Write a short report of 2 to 3 pages and submit it as a PDF.
+Think of it as a small paper with the following sections:
+\begin{enumerate}[leftmargin=*, label=(\alph*)]
+    \item \textit{Group members and roles.} List everyone in the group and what each person did.
+    \item \textit{Introduction.} Describe the experiment in a few sentences and say why the angle of a solar panel matters.
+    \item \textit{Objective.} State what you set out to find.
+    \item \textit{Data.} Give your table of readings, along with the date, time, location and sky conditions.
+    \item \textit{Methods.} Explain how you set up the panel and took the measurements, and describe the two regression models. State the most significant sources of error in your experiment and how you minimized them.
+    \item \textit{Results.} Present the results listed in Section 5 for both models, and your comparison of the two.
 \end{enumerate}
 
-\subsection{Part 3: Engineering Applications  {\it (Answer two questions)} }
-\begin{enumerate}[resume]
+\subsection*{Notebook}
 
-\item  You're designing a solar installation on a residential roof in Amherst, MA. The roof is sloped at 25°. Based on your regression model, what percentage of potential energy production is lost compared to optimal angle? Would you recommend a mounting system to adjust the angle, or is 25° acceptable?
+Submit the completed notebook (the \texttt{.ipynb} file) with your own data in it.
 
-\item Research the typical energy gain from single-axis tracking systems (which adjust angle throughout the day) vs. fixed installations. If tracking adds \$800 to a \$4,000 system cost and increases annual energy by 25\%, calculate the payback period assuming \$0.15/kWh electricity rate and 5 kWh/day base production.
- 
-% \item The optimal angle changes with seasons:
-% \begin{itemize}[leftmargin=*]
-%     \item Summer (high sun): Optimal angle $\approx$ latitude $-$ 15°
-%     \item Winter (low sun): Optimal angle $\approx$ latitude $+$ 15°
-% \end{itemize}
-% If you could adjust your panel twice per year, what angles would you choose? Would the energy gain justify the labor cost?
+\subsection*{Slides}
 
- 
-\item Flat roofs (0° panels) are common in commercial buildings despite being far from optimal. Research and explain THREE reasons why building owners might choose flat installation despite the efficiency loss.
-
- 
-\item Snow accumulation is a major concern in Massachusetts. How does panel angle affect: (a) snow shedding (self-cleaning) and (b) wind load on mounting structures.
-Make a recommendation for angle considering both energy production AND structural/maintenance factors.
-
+Prepare six slides (20 points):
+\begin{enumerate}[leftmargin=*]
+    \item A title slide with the names of the group members and the role of each person (2 points)
+    \item Objective and Experimental setup: goal of experiment, a photo of your group taking the measurements, and your test conditions (3 points)
+    \item Data and Methods: a table of your measurements; regression model equations; scatterplot of data points (3 points)
+%     \item Model A: the scatter plot with the regression line, the equation and $R^2$, for all ten angles and for 0\dg{} to 40\dg (3 points)
+    \item Model A: the scatter plot with the regression line, the equation and $R^2$, for 0\dg{} to 40\dg{} (3 points)
+%     \item Model B: the same items for the transformed model, plus your $\theta_{\max}$ and which model fits better (7 points)
+    \item Model B: the linear fit and the transformed fit on all angles, each with the scatter plot, the fitted line, the equation and $R^2$, plus your $\theta_{\max}$ (7 points)
+%     \item Conclusion: what you learned (2-3 bullet points); (2 points)
+    \item Conclusion: which model fits your data better, and what you learned (2 to 3 bullet points) (2 points)
 \end{enumerate}
+1 bonus point if everyone in your group gets to speak.
+-1 if you exceed 4:00 minutes.
 
-\subsection{Part 4: Extra Credit}
+On presentation day, all the slides will be shown from one computer and the groups will present in a set order, so there will be no chance to make changes after the deadline.
+% Each group will have  4 minutes.
+Each group will have 4 minutes.
 
-The true relationship between voltage and tilt angle is given by: $V = V_{\text{max}} \cdot \cos(\theta - \theta_{\text{optimal}})$. Thus, repeat the regression analysis using $\cos(\theta)$ as the independent variable.
-Does this model have a better fit (i.e. higher $R^2$)? Include a scatter plot and regression line for this model.
+\section{Grading}
 
-
-% \section{Engineering Design Project}
-
-% \begin{infobox}
-% \textbf{Design Scenario:} You are an engineering consultant hired by UMass Amherst to design a 50 kW solar array for a new campus building. You must recommend:
-% \begin{itemize}[leftmargin=*]
-%     \item Fixed tilt angle OR adjustable system (seasonal or tracking)
-%     \item Mounting structure specifications
-%     \item Expected annual energy production
-%     \item Cost estimate and payback period
-%     \item Structural considerations (wind, snow, roof load)
-% \end{itemize}
-% \end{infobox}
-
-% \subsection*{Your Design Proposal}
-
-% \textbf{Recommended System Type:} $\square$ Fixed \quad $\square$ Seasonal Adjust \quad $\square$ Single-Axis Track \quad $\square$ Dual-Axis Track
-
-% \vspace{0.3cm}
-
-% \textbf{Recommended Angle(s):}
-
-% \vspace{2cm}
-
-% \textbf{Justification (cite your experimental data):}
-
-% \vspace{3cm}
-
-% \textbf{Energy Production Estimate:}
-% \begin{itemize}[leftmargin=*]
-%     \item Daily production: \underline{\hspace{2cm}} kWh/day
-%     \item Annual production: \underline{\hspace{2cm}} kWh/year
-%     \item Energy loss vs. optimal tracking: \underline{\hspace{2cm}} \%
+The presentation is worth 80\% of the project grade, and it will be graded in class as you present.
+The points for each slide are listed in Section 6.
+% Your presentation will be evaluated based on the following:\begin{itemize}[leftmargin=*]
+%     \item Content: 6 required slides shown (6 points)
+%     \item Photo of your group performing experiment (1 point)
+%     \item The role of each group member is stated (1 point)
+%     \item The results of Models A and B are shown (2 points)
+%     \item The presentation is clear and stays within the time limit
 % \end{itemize}
 
-% \vspace{0.3cm}
+The report is worth 10\% and the submitted Colab notebook the remaining 10\%.
+It will be checked for completeness only.
 
-% \textbf{Cost-Benefit Analysis:}
-
-% \vspace{3cm}
-
-% \textbf{Structural/Maintenance Considerations:}
-
-% \vspace{3cm}
-
-% \textbf{Final Recommendation Summary:}
-
-% \vspace{3cm}
-
-
-\section{Submission Requirements}
-
-
-\subsection{Deliverables}
-\begin{enumerate}
-    \item Submit a PDF report including:
-\begin{enumerate}
-    \item \textbf{Data Collection (Section 6)} with all measurements
-    \item \textbf{Regression Analysis Requirements (Section 7)}
-    \item \textbf{Answers to Discussion Questions (Section 8)}
-\end{enumerate}
-\item Submit a notebook file (e.g., .ipynb) with your regression analysis code
-\item Submit your presentation slides as a PDF
-\end{enumerate}
-
-
-\subsection{Grading Criteria}
-
-\begin{warningbox}
-\begin{itemize}[leftmargin=*]
-    \item Data collection quality and completeness (20\%)
-    \item Regression analysis completeness and correctness (25\%)
-    \item Discussion response depth and accuracy (20\%)
-    \item Professional presentation (aim for approx 6 slides; 4 minutes): (20\%)
-    \begin{itemize}
-        \item Organization: Introduction, Data, Methods, Results+Discussion, Conclusion (10\%)
-        \item Quality of graphs and visualizations (5\%)
-        \item Clarity of delivery (5\%)
-    \end{itemize}
-    \item Code quality and documentation (15\%)
-    \item Extra Credit (10\% bonus)
-\end{itemize}
-\end{warningbox}
-
-\section{Additional Resources}
-
-\subsection*{Recommended Research Topics:}
-\begin{compactitem} 
-    \item NREL (National Renewable Energy Laboratory) \href{https://pvwatts.nrel.gov/}{PVWatts Calculator}
-    \item Solar path diagrams and sun angle calculations
-    \item International Building Code (IBC) wind and snow loads
-    \item Massachusetts solar incentive programs (SMART, SREC)
-    \item Bifacial solar panels (capture reflected light from ground)
-    \item Agrivoltaics (combining agriculture with solar installations)
-        \item PVsyst or SAM (System Advisor Model) for real solar design
-\end{compactitem}
-
-\subsection*{Software for Analysis:}
-\begin{compactitem}
-    \item Excel/Google Sheets 
-    \item Python 
-\end{compactitem}
-
-\subsection*{Useful Equations:}
-\begin{calculationbox}
-Optimal fixed angle $\approx$ Latitude (annual average)
-Summer optimal $\approx$  Latitude - 15$^\circ$
-Winter optimal $\approx$  Latitude + 15$^\circ$
-
-Energy production  $\propto \cos(\theta_{\text{panel}} - \theta_{\text{sun}})$
-
-Payback period = Initial cost / Annual savings
-\end{calculationbox}
-
+Let me or the TA know promptly if you have any questions.
 
 \end{document}
-%%% Local Variables:
-%%% mode: latex
-%%% TeX-master: t
-%%% End:

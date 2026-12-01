@@ -12,6 +12,3 @@ Thu, Dec 10
 
 Tue, Dec 15
 : **REVIEW**{: .label .label-blue } Review and Project Q&A
-
-Mon, Dec 21
-: **PROJECT PRESENTATIONS**{: .label .label-red} 1:00 -- 3:00PM
