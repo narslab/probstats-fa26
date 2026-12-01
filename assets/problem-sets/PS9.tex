@@ -108,7 +108,7 @@
 %\fancyfootoffset{30pt}
 \fancyhead[LO,RE]{\small Oke}
 \fancyhead[RO,LE]{\small Page \thepage} 
-\fancyfoot[RO,LE]{\small PS 8} 
+\fancyfoot[RO,LE]{\small PS 9} 
 \fancyfoot[LO,RE]{\small \scshape CEE 260/MIE 273} 
 \cfoot{} 
 \renewcommand{\headrulewidth}{0.1pt} 
@@ -224,19 +224,19 @@
 \thispagestyle{empty}
 
 
-\nin{\LARGE Problem Set 8 {\gr }}\hfill{\bf Prof. Oke}
+\nin{\LARGE Problem Set 9 {\gr }}\hfill{\bf Prof. Oke}
 
 \medskip\hrule\medskip
 
 \nin {\small CEE 260/MIE 273: Probability \& Statistics in Civil Engineering
-\hfill\textit{ 12.06.2024}}
+\hfill\textit{ 12.1.2026}}
 
 \bigskip
 
-\nin{\it {Due Tuesday, December 1, 2026 at 12:59 PM as PDF uploaded via Gradescope.}
+\nin{\it {Due Wednesday, December 9, 2026 at 12:59 PM as PDF uploaded via Gradescope.}
   %If it helps and if possible, you can write your responses directly on this document and upload it instead.
     \textbf{Show as much work as possible in order to get FULL credit.}
-    There are 8 problems with a total of 55 points available.
+    There are 4 problems with a total of 33 points available.
  %   \textbf{Important:} If you use MATLAB for any probability computations, briefly write/include the statements you
    % used to arrive at your answers. If instead you use probability tables, note this in the respective solution, as well.
 }
@@ -247,46 +247,113 @@
 
 
  
+ 
 
 
-\section*{Problem 1 \quad {\it Chi-square hypothesis test conclusions (9 points)}      }
-What conclusions would be appropriate for an upper-tailed chi-square test in each of the following situations (where $\chi^2$ is the test statistic)? (In each case, show explicitly how you compute and compare the critical value $\chi^2_{1-\alpha, \nu}$. Then circle the correct option ({\bf i.}) or ({\bf ii.}).)
+\section*{Problem 1 \textit{(4 points)}}
 
-\begin{enumerate}[\bf (a)]
-	\item $\alpha = 0.01$, $\nu = 3$, $\chi^2 = 8.54$ \pts{3}
-	\vspace{20ex}
-	\begin{enumerate}[\bf i.]
-		\item Fail to reject $H_0$
-		\item Reject $H_0$
-	\end{enumerate}
-	\item $\alpha = 0.10$, $\nu = 2$, $\chi^2 = 4.36$ \pts{3}
-		\vspace{20ex}
-	\begin{enumerate}[\bf i.]
-		\item Fail to reject $H_0$
-		\item Reject $H_0$
-	\end{enumerate}
-	\item $\alpha = 0.01$, $k = 6$, $\chi^2 = 10.20$ \pts{3}
-		\vspace{20ex}
-	\begin{enumerate}[\bf i.]
-		\item Fail to reject $H_0$
-		\item Reject $H_0$
-	\end{enumerate}
-\end{enumerate}
+Respond ``T'' ({\it True})  or  ``F'' (\textit{False}) to the following statements. Use the boxes provided. Each response is worth 1 point.
 
+\begin{enumerate}[\bf (i)]
+  \item \hfill
+  \begin{minipage}{.1\linewidth}
+    \framebox(40,40){\gr  }
+  \end{minipage}\quad
+  \begin{minipage}{.85\linewidth}
+    In a paired analysis we first take the difference of each pair of observations, and then we do inference on these differences.
+  \end{minipage}
 
-\section*{Problem 2\quad {\it $p$-value of chi-square statistic (6 points)}      }
-Calculate the $p$-value for an upper-tailed chi-square test in each of the following situations (show the Matlab/Python/calculator function you use in each case):
-\begin{enumerate}[\bf (a)]
-	\item $\chi^2 = 13.0$, $\nu = 6$\pts{2}
-	\vspace{30ex}
-	\item  $\chi^2 = 18.0$, $\nu = 9$\pts{2}
-	\vspace{30ex}
-	\item $\chi^2 = 5.0$, $k =4$\pts{2}
-	\vspace{30ex}
+  \smallskip
+
+  \item \hfill
+  \begin{minipage}{.1\linewidth}
+    \framebox(40,40){\gr  }
+  \end{minipage}\quad
+  \begin{minipage}{.85\linewidth}
+    Two data sets of different sizes cannot be analyzed as paired data.
+  \end{minipage}
+
+  \smallskip
+
+  \item \hfill
+  \begin{minipage}{.1\linewidth}
+    \framebox(40,40){\gr  }
+  \end{minipage}\quad
+  \begin{minipage}{.85\linewidth}
+    Consider two sets of data that are paired with each other. Each observation in one data set has a natural correspondence with exactly one observation from the other data set.
+  \end{minipage}
+
+  \smallskip
+
+  \item \hfill
+  \begin{minipage}{.1\linewidth}
+    \framebox(40,40){\gr  }
+  \end{minipage}\quad
+  \begin{minipage}{.85\linewidth}
+    Consider two sets of data that are paired with each other. Each observation in one data set is subtracted from the average of the other data set's observations.
+  \end{minipage}
+
 \end{enumerate}
 
 \eject
-\section*{Problem 3 \quad {\it ANOVA (8 points)}      }
+\section*{Problem 2\quad {\it Difference of two means; known variances  (9 points) }      }
+An article published in 1983 compared various types of batteries.
+The average lifetimes of Duracell Alkaline AA batteries and Eveready Energizer Alkaline AA batteries were given as 4.1 hours and 4.5 hours, respectively.
+Suppose these are the population average lifetimes.
+
+\begin{enumerate}[(a)]
+\item Let $\ol{X}$ be the sample average lifetime of 100 Duracell baterries and $\ol{Y}$ be the sample average lifetime of 100 Eveready batteries. \pts{2}
+  What is the mean value of $\ol{X} - \ol{Y}$ (i.e.\ where is the distribution of $\ol{X} - \ol{Y}$ centered)?
+  How does your answer depend on the specified sample sizes?
+
+  \vspace{30ex}
+
+\item Suppose the population standard deviations of lifetime are 1.8 hours for Duracell batteries and 2.0 hours for Eveready batteries. \pts{3}
+  With the sample sizes given in part (a), what is the variance of the statistic $\ol{X} - \ol{Y}$, and what is its standard deviation?
+  \vspace{30ex}
+
+  \eject
+
+\item For the sample sizes given in part (a), sketch the approximate distribution curve of $\ol{X} - \ol{Y}$ (include a measurement scale on the horizontal axis). \pts{4}
+  Would the height and shape of the curve necessarily be the same for sample sizes of 10 batteries of each type? Explain.
+\end{enumerate}
+
+\eject
+
+\section*{Problem 3 \quad {\it Difference of two means; unknown variances  (10 points)}      }
+Each year the US Environmental Protection Agency (EPA) releases fuel economy data on cars manufactured in that year.
+Below are summary statistics on fuel efficiency (in miles/gallon) from random samples of cars with manual and automatic transmissions.\\
+
+\begin{tabular}{l r r}\toprule
+           & \bf  Automatic Transmission & \bf  Manual Transmission \\\midrule
+  Sample size & 26 & 26 \\  
+  Sample mean & 16.12 & 19.85 \\ 
+  Sample SD & 3.58 & 4.51 \\\bottomrule
+\end{tabular}
+
+\bigskip
+
+\noindent Do these data provide strong evidence of a difference between the average fuel efficiency of cars with manual
+and automatic transmissions in terms of their average city mileage? Assume that conditions for inference
+are satisfied.
+
+\begin{enumerate}[(a)]
+	\item Write the hypotheses. \pts{2}
+		\vspace{10ex}
+
+  \item Compute the test statistic (t-score). \pts{3}
+    \vspace{30ex}
+    
+  \item Find the p-value. \pts{3} 
+      \vspace{30ex}
+
+  \item State your conclusion \pts{2}
+    \vspace{10ex}
+\end{enumerate}
+
+\eject
+
+\section*{Problem 4 \quad {\it ANOVA (10 points)}      }
 The China Health and Nutrition Survey aims to examine the effects of the health,
 nutrition, and family planning policies and programs implemented by national and
 local governments\footnote{UNC Carolina Population Center,
@@ -307,203 +374,18 @@ categories.
 \begin{enumerate}[(a)]
 	\item Write the hypotheses for testing for a difference between the average number of hours spent on child
 	care across educational attainment levels. \pts{2}
-	\vspace{20ex}
-	\item Compute the test statistic. \pts{2}
-		\vspace{20ex}
-	\item Compute the $p$-value. \pts{2}
-		\vspace{20ex}
+	\vspace{15ex}
+	\item Compute the test statistic. \pts{3}
+		\vspace{25ex}
+	\item Compute the $p$-value. \pts{3}
+		\vspace{25ex}
 	\item What is the conclusion of the hypothesis test and why? \pts{2}
-		\vspace{20ex}
+		\vspace{10ex}
 \end{enumerate}
-
-\section*{Problem 4 \quad {\it Identifying relationships (12 points)}      }
-For each of the six plots, identify the strength of the \textbf{relationship} (whether linear or not) (e.g.\
-weak, moderate, or strong) in the data \textbf{and} whether fitting a linear model would be reasonable.
-\begin{figure}[h!]
-  \centering
-    \subfloat{
-    
-        \includegraphics[width=.3\textwidth]{identify_relationships_u}
-  }
-  \subfloat{
-    \includegraphics[width=.3\textwidth]{identify_relationships_lin_pos_strong}
-  }
-  \subfloat{
-    \includegraphics[width=.3\textwidth]{identify_relationships_lin_pos_weak}
-  }
-
-
-  \subfloat{
-    \includegraphics[width=.3\textwidth]{identify_relationships_n}
-  }
-  \subfloat{
-    \includegraphics[width=.3\textwidth]{identify_relationships_lin_neg_strong}
-  }
-  \subfloat{
-    \includegraphics[width=.3\textwidth]{identify_relationships_none}
-  }
-
-\end{figure}
-   \begin{enumerate}[\bf (a)]
-   \item
-     \bigskip
-\bigskip
-   \item
-     \bigskip
-\bigskip
-        \item
-     \bigskip
-\bigskip
-        \item
-     \bigskip
-\bigskip
-
-        \item
-     \bigskip
-     \bigskip
-     
-   \item
-     \bigskip
-\bigskip
-  \end{enumerate}
- % \begin{enumerate}[(a)]
-% \item Write the hypotheses for testing for a difference between the average number of hours spent on child
-%   care across educational attainment levels.
-% \item Compute the test statistic.
-% \item Compute the $p$-value.
-% \item What is the conclusion of the hypothesis test?
-% \end{enumerate}
-
+ 
+ 
 \eject
-
-\section*{Problem 5 \quad {\it Understanding correlation: True/False (4 points)}}
-Determine if the following statements are absolutely true or false. Briefly explain your reasoning.
-
-\begin{enumerate}[\bf (a)]
-\item  A correlation coefficient of $-0.90$ indicates a stronger linear relationship than a correlation of 0.5.
-  \vspace{15ex}
-  
-\item  Correlation is a measure of the relationship (linear or otherwise) between any two variables.
  
-\vspace{15ex}
-%  \item In a paired analysis we first take the difference of each pair of observations, and then we do inference
-%  on these differences.
-%\vspace{15ex}  
-%\item Two data sets of different sizes cannot be analyzed as paired data.
-%
-%\vspace{15ex}
-\end{enumerate}
-
-
-\eject
-\section*{Problem 6 \quad {\it Working with a regression equation (7 points)}}
-Suppose that in a certain chemical process the reaction time $y$ (hr) is related to the temperature ($^\circ$F) in the chamber in which
-the reaction takes place according to the simple linear regression model with equation:
-\begin{equation*}
-  y = 5.00 - 0.01x
-\end{equation*}
-and $\sigma = 0.075$.
-\begin{enumerate}[\bf (a)]
-\item What is the expected change in reaction time for a 1$^\circ$F increase in temperature? \pts{1}
-  \vspace{15ex}
-  
-\item What is the expected reaction time when the temperature is 250$^\circ$F? \pts{2}
-\vspace{25ex}
-
-\item Suppose five observations are made independently \pts{4}
-  on reaction time, each one for a temperature of 250$^\circ$F, what is the probability that all five times are between 2.4 and 2.6 hr?
- 
-\end{enumerate}
-
-\eject
-\section*{Problem 7 \quad {\it Interpreting least-squares linear regression output in MATLAB  (9 points)}}
-
-The table below shows MATLAB output from fitting the least squares regression line to the number of fatal accidents in
-each U.S. state to the population of the state.\footnote{I would strongly encourage you run the script
-  \texttt{least\_squares\_regression.m} in the M6a folder on Moodle to gain further perspective. More will be said on
-  inference in linear regression during M6b.}
-
-\begin{table}[h!]
-  \centering
-  \begin{tabular}{c l l l l}
-    &  \bf Estimate & \bf SE & \bf tStat & \bf pValue \\\midrule \\
-    \bf (Intercept) & 142.71 & 64.88  & 2.200  & 0.0326 \\
-    \bf x1 & 0.00013 & 7.8854 & 15.933 & 5.1357 $\times 10^{-21}$ \\ 
-  \end{tabular}
-  \caption{Output from least-squares regression of accidents on population in MATLAB}
-  \label{tab:p5}
-\end{table}
-\noindent Let $y$ be the number of accidents in a state and $x$ its population. The ``Estimate'' column of the table shows the values of the regression coefficients.
-
-\begin{enumerate}[\bf (a)]
-\item   Write the regression equation in the form: $y = \hat\beta_0 + \hat\beta_1 x$ \pts{2}
-  \vspace{15ex}
-  
-\end{enumerate}
-
-\noindent  The ``SE'' column shows the standard errors of the points estimates, $\hat\beta_0$ and $\hat\beta_1$, respectively. The ``tStat'' column indicates the respective test statistics ($T$-scores). The ``pValue'' column shows the $p$-values of the test statistics. The hypotheses for $\beta_0$ (first row of table) are:
- \begin{align*}
-   H_0: \beta_0 &= 0 \quad \text{(The true intercept is zero)} \\
-   H_1 : \beta_0 &\ne 0 \quad \text{(The true intercept is not zero)}
- \end{align*}
- 
- \begin{enumerate}[\bf (a)]\setcounter{enumi}{1}
- \item Based on the $p$-value \pts{2} of the intercept, determine whether the intercept is significant (i.e.\ non-zero) at $\alpha = 0.05$. Would your conclusion change if $\alpha = 0.01$?
-
-   \vfill
- \end{enumerate}
- \eject
- 
-The hypotheses for $\beta_1$ (second row of table) are:
- \begin{align*}
-   H_0: \beta_1 &= 0 \quad \text{(The true slope is zero)} \\
-   H_1 : \beta_1 &\ne 0 \quad \text{(The true slope is not zero)}
- \end{align*}
- \begin{enumerate}[(a)]\setcounter{enumi}{2}
- \item Based on the size of the $p$-value for $\hat\beta_1$, \pts{2} what is the conclusion of the hypothesis test for $\beta_1$? Explain your answer briefly.
-   \vspace{25ex}
-   
- \item Would you \pts{1} agree that the size of of the $p$-value is a strong indication of the linear relationship between $x$ and $y$?
-   \vspace{15ex}
-   
- \item If the \pts{2}  population of a state were 10,000,000, what would be the expected number of accidents?
-   
- \end{enumerate}
-
- \eject
-\section*{Problem 8\quad {\it Regression and ANOVA (8 points)}      }
-The following script was run in MATLAB to regress the number of accidents on the population of a state.
-\begin{verbatim}
-load accidents
-x = hwydata(:,14); %Population of states
-y = hwydata(:,4);  %Accidents per state
-mdl = fitlm(x,y);
-mdl.anova('summary')
-\end{verbatim}
-Below is the output of running the ANOVA method on the model estimate:
-\begin{verbatim}
-                  SumSq       DF      MeanSq        F         pValue  
-                __________    __    __________    ______    __________
-
-    Total       3.5776e+07    50    7.1553e+05                        
-    Model       2.9988e+07     1    2.9988e+07    253.86    5.1357e-21
-    Residual    5.7883e+06    49    1.1813e+05                        
-\end{verbatim}
-\begin{enumerate}[(a)]
-\item What are the values of $SSE$, $SSR$ and $SST$? \pts{3}
-  \vspace{20ex}
-  
-\item Use the above output to compute the coefficient of determination $R^2$. \pts{2}
-\vspace{20ex}
-  
-\item How many observations are in the data sample? \pts{1}
-\vspace{7ex}
-  
-\item The null hypothesis of the ANOVA test for a \pts{2} linear regression statest that the true slope is equal to zero: $H_0: \beta_1 = 0$. Given the $p$-value in the above output, do you reject or fail to reject the null hypothesis? Briefly explain the reason behind your answer.
-
-  
-\end{enumerate}
-
 
 \end{document}
 
