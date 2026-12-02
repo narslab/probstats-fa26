@@ -13,3 +13,5 @@ Tue, Dec 1
 
 Thu, Dec 3
 : **LECTURE 6C**{: .label .label-blue }[ANOVA](/assets/lectures/M6-Inference-Numerical-Data/M6c-ANOVA-Handout.pdf)
+: **ACTIVITY 6C**{: .label .label-activity} [6C-i](https://forms.gle/bAb58P7wGqUM6xFRA); [6C-ii](https://forms.gle/R57wjNzSFCZfa7Yf7); [6C-iii](https://forms.gle/WbQTZJT5STWYTfNUA)
+: **NOTEBOOK 6C**{: .label .label-notebook}[ANOVA: Fuel Efficiency by Origin](https://colab.research.google.com/drive/1xA19EtAMJ7FScXywGjqtukJX3Psmn7LH?usp=sharing)

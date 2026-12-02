@@ -1,4 +1,4 @@
- \def\bmode{0} % Mode 0 for presentation, mode 1 for a handout with notes, mode 2 for handout without notes
+ \def\bmode{2} % Mode 0 for presentation, mode 1 for a handout with notes, mode 2 for handout without notes
  \if 0\bmode
   \immediate\write18{pdflatex -jobname=\jobname-Presentation\space\jobname}
  \documentclass[smaller]{beamer}
@@ -330,7 +330,7 @@ eprint=false]{biblatex}
 
 \title[CEE 260/MIE 273 6C: ANOVA]{{\normalsize CEE 260/MIE 273: Probability and Statistics in Civil Engineering} \\
 Lecture 6C: Analysis of Variance (ANOVA)}
-\date[\today]{\footnotesize \today}
+\date[December 3, 2026]{\footnotesize December 3, 2026}
 \author{{\bf Jimi Oke}}
 \institute[UMass Amherst]{
   \begin{tikzpicture}[baseline=(current bounding box.center)]
@@ -1035,10 +1035,10 @@ Lecture 6C: Analysis of Variance (ANOVA)}
 
 \section{Python}
 \begin{frame}
-	\frametitle{ANOVA in MATLAB/Python}\pause
+	\frametitle{ANOVA in Python}\pause
 	\begin{itemize}
 		\item The computations in ANOVA are tedious and prone to human error.
-		\item Usually ANOVA is conducted using software platforms such as MATLAB or Python.
+		\item Usually ANOVA is conducted using software platforms such as Python or MATLAB
 	\end{itemize}
 	
 	\pause
@@ -1053,7 +1053,7 @@ Lecture 6C: Analysis of Variance (ANOVA)}
 \end{frame}
 
 \begin{frame}
-	\frametitle{ANOVA in MATLAB (cont.)}
+	\frametitle{ANOVA in Python (cont.)}
 	\begin{exampleblock}{Example 3:  Investigating fuel efficiency of cars manufactured in different countries (cont.)}
 		\pause
 		\begin{enumerate}[Step 1.]
@@ -1068,7 +1068,7 @@ Lecture 6C: Analysis of Variance (ANOVA)}
 \end{frame}
 
 \begin{frame}
-	\frametitle{ANOVA in MATLAB (cont.)}
+	\frametitle{ANOVA in Python (cont.)}
 	\begin{exampleblock}{Example 3:  Investigating fuel efficiency of cars manufactured in different countries (cont.)}
 		\pause
 		\begin{enumerate}[Step 1.]\setcounter{enumi}{2}
@@ -1129,85 +1129,6 @@ Lecture 6C: Analysis of Variance (ANOVA)}
 	\end{itemize}
 \end{frame}
 
-\appendix
-\section{Appendix}
-\begin{frame}
-	\frametitle{ANOVA in MATLAB (cont.)}
-	\begin{exampleblock}{Example 3:  Investigating fuel efficiency of cars manufactured in different countries (cont.)}
-		\pause
-		\begin{enumerate}[Step 1.]
-			\item Examine the contents of the \texttt{example3.m} script. Run the script.\pause
-			
-			\item Figure 1 is a boxplot of the MPG across the different origins (6 countries).  What can you say about the variance \textit{within} each of the countries, and \textit{among} them?
-			
-			\includegraphics[width=.4\textwidth]{example3_boxplot}
-		\end{enumerate}
-	\end{exampleblock}
-\end{frame}
-
-\begin{frame}
-	\frametitle{ANOVA in MATLAB (cont.)}
-	\begin{exampleblock}{Example 3:  Investigating fuel efficiency of cars manufactured in different countries (cont.)}
-		\pause
-		\begin{enumerate}[Step 1.]\setcounter{enumi}{2}
-			\item The function \texttt{anova1} generates 2 figures: the first is the ANOVA table (Figure 2)
-			and the second a notched boxplot (Figure 3)
-			\includegraphics[width=.5\textwidth,trim= 0 300 70 0, clip]{example3_anova}
-			
-			\pause
-			
-			\item The column \texttt{Prob>F} is the $p$-value. \pause Based on this, we \textbf{reject} the null hypothesis at any reasonable significance level.
-		\end{enumerate}
-	\end{exampleblock}
-\end{frame}
-
-
-\begin{frame}
-	\frametitle{ANOVA in MATLAB (cont.)}
-	\begin{exampleblock}{Example 3:  Investigating fuel efficiency of cars manufactured in different countries (cont.)}
-		\pause
-		\begin{enumerate}[Step 1.]\setcounter{enumi}{4}
-			\item In Figure 3, we have a notched boxplot, which denotes the confidence interval of the median. What are your observations?
-			
-			\pause
-			
-			\includegraphics[width=.5\textwidth]{example3_notched}
-		\end{enumerate}
-	\end{exampleblock}
-\end{frame}
-
-\begin{frame}
-	\frametitle{Multiple comparisons in ANOVA}\pause
-	\begin{itemize}\pause
-		\item If after performing a one-way ANOVA, we reject the null hypothesis, naturally we might want to find out which populations significantly differ from each
-		\item Various methods have been developed for multiple pairwise comparisons (out of scope of this lecture):
-		\begin{itemize}
-			\item One option: perform pairwise $t$-tests between group means using the Bonferroni correction for $\alpha$ %\footnote{Refer to this week's reading on Chapter 7 for more on this}
-			\item Use Tukey's range test, which performs a significance test based on the studentized range distribution
-		\end{itemize}
-	\end{itemize}
-\end{frame}
-
-
-
-\begin{frame}
-	\frametitle{Multiple comparisons in ANOVA (cont.)}\pause
-	\begin{exampleblock}{Example 3:  Investigating fuel efficiency of cars (cont.)}
-		\pause
-		\begin{enumerate}[Step 1.]\setcounter{enumi}{4}
-			\item Uncomment lines 13 and 14 and rerun the \texttt{example3.m} script. \pause Interact with Figure 5.
-			
-			
-			\pause
-			
-			\includegraphics[width=.6\textwidth]{example3_mult}
-			
-			\pause
-			
-			Which countries have significantly different average fuel efficiency?
-		\end{enumerate}
-	\end{exampleblock}
-\end{frame}
 
 \end{document}
 %%% Local Variables:
