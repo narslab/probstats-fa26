@@ -16,5 +16,5 @@ Thu, Nov 12
 Tue, Nov 17
 : **LECTURE 5C**{: .label .label-blue }[Goodness of Fit Testing](/assets/lectures/M5-Inference-Categorical-Data/M5c-Goodness-of-Fit-Testing_Handout.pdf)
 : **ACTIVITY 5C**{: .label .label-activity}[Goodness of Fit: Engineering Majors](https://docs.google.com/spreadsheets/d/1KuTvos-laJpymO0ZCJTwVteodgmvuYnUiD9YMvMNx8Y/edit?gid=779090117#gid=779090117)
-: **PROBLEM SET 9**{: .label .label-red}[*FORTHCOMING*](#)  **(Due Wed 12/9)** 
+: **PROBLEM SET 9**{: .label .label-red}[PDF](/assets/problem-sets/PS9.pdf), [LaTeX](/assets/problem-sets/PS9.tex)  **(Due Wed 12/9)** 
 : **LAB 9**{: .label .label-orange}[CIs and Hypothesis Testing for a Sample Mean](https://colab.research.google.com/drive/1_afdxPsn158Fsg-GOz9zyPFsQy7hCoqw?usp=sharing) **(Due Wed 12/9)**
