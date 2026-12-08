@@ -9,6 +9,7 @@
  \usepackage{graphicx,booktabs,calc}
  
 \usepackage{listings}
+\usepackage{upquote}
 
 
 % Marginpar width
@@ -236,7 +237,7 @@
 \nin{\it {Due Wednesday, December 16, 2026 at 11:59 PM as PDF uploaded via Gradescope.}
   %If it helps and if possible, you can write your responses directly on this document and upload it instead.
     \textbf{Show as much work as possible in order to get FULL credit.}
-    There are 8 problems with a total of 55 points available.
+    There are 5 problems with a total of 40 points available.
  %   \textbf{Important:} If you use MATLAB for any probability computations, briefly write/include the statements you
    % used to arrive at your answers. If instead you use probability tables, note this in the respective solution, as well.
 }
@@ -324,7 +325,7 @@ Determine if the following statements are absolutely true or false. Briefly expl
 
 
 \eject
-\section*{Problem 6 \quad {\it Working with a regression equation (7 points)}}
+\section*{Problem 3 \quad {\it Working with a regression equation (7 points)}}
 Suppose that in a certain chemical process the reaction time $y$ (hr) is related to the temperature ($^\circ$F) in the chamber in which
 the reaction takes place according to the simple linear regression model with equation:
 \begin{equation*}
@@ -344,24 +345,27 @@ and $\sigma = 0.075$.
 \end{enumerate}
 
 \eject
-\section*{Problem 7 \quad {\it Interpreting least-squares linear regression output in MATLAB  (9 points)}}
+\section*{Problem 4 \quad {\it Interpreting least-squares linear regression output in Python  (9 points)}}
 
-The table below shows MATLAB output from fitting the least squares regression line to the number of fatal accidents in
-each U.S. state to the population of the state.\footnote{I would strongly encourage you run the script
-  \texttt{least\_squares\_regression.m} in the M6a folder on Moodle to gain further perspective. More will be said on
-  inference in linear regression during M6b.}
+The table below shows Python output from fitting the least squares regression line to the fuel efficiency (MPG) of
+each car in the cars dataset to the horsepower of the car.\footnote{I would strongly encourage you run the code in Lab 10 to gain further perspective.}
 
 \begin{table}[h!]
   \centering
-  \begin{tabular}{c l l l l}
-    &  \bf Estimate & \bf SE & \bf tStat & \bf pValue \\\midrule \\
-    \bf (Intercept) & 142.71 & 64.88  & 2.200  & 0.0326 \\
-    \bf x1 & 0.00013 & 7.8854 & 15.933 & 5.1357 $\times 10^{-21}$ \\ 
-  \end{tabular}
-  \caption{Output from least-squares regression of accidents on population in MATLAB}
+  {\small
+\begin{verbatim}
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         39.9359      0.717     55.660      0.000      38.525      41.347
+horsepower    -0.1578      0.006    -24.489      0.000      -0.171      -0.145
+==============================================================================
+\end{verbatim}
+  }
+  \caption{Output from least-squares regression of MPG on horsepower in Python}
   \label{tab:p5}
 \end{table}
-\noindent Let $y$ be the number of accidents in a state and $x$ its population. The ``Estimate'' column of the table shows the values of the regression coefficients.
+\noindent Let $y$ be the MPG of a car and $x$ its horsepower. The ``coef'' column of the table shows the values of the regression coefficients.
 
 \begin{enumerate}[\bf (a)]
 \item   Write the regression equation in the form: $y = \hat\beta_0 + \hat\beta_1 x$ \pts{2}
@@ -369,7 +373,7 @@ each U.S. state to the population of the state.\footnote{I would strongly encour
   
 \end{enumerate}
 
-\noindent  The ``SE'' column shows the standard errors of the points estimates, $\hat\beta_0$ and $\hat\beta_1$, respectively. The ``tStat'' column indicates the respective test statistics ($T$-scores). The ``pValue'' column shows the $p$-values of the test statistics. The hypotheses for $\beta_0$ (first row of table) are:
+\noindent  The ``std err'' column shows the standard errors of the points estimates, $\hat\beta_0$ and $\hat\beta_1$, respectively. The ``t'' column indicates the respective test statistics ($T$-scores). The ``\texttt{P>|t|}'' column shows the $p$-values of the test statistics. The hypotheses for $\beta_0$ (first row of table) are:
  \begin{align*}
    H_0: \beta_0 &= 0 \quad \text{(The true intercept is zero)} \\
    H_1 : \beta_0 &\ne 0 \quad \text{(The true intercept is not zero)}
@@ -394,28 +398,29 @@ The hypotheses for $\beta_1$ (second row of table) are:
  \item Would you \pts{1} agree that the size of of the $p$-value is a strong indication of the linear relationship between $x$ and $y$?
    \vspace{15ex}
    
- \item If the \pts{2}  population of a state were 10,000,000, what would be the expected number of accidents?
+ \item If the \pts{2}  horsepower of a car were 150, what would be the expected MPG?
    
  \end{enumerate}
 
  \eject
-\section*{Problem 8\quad {\it Regression and ANOVA (8 points)}      }
-The following script was run in MATLAB to regress the number of accidents on the population of a state.
+\section*{Problem 5\quad {\it Regression and ANOVA (8 points)}      }
+The following script was run in Python to regress the MPG of a car on its horsepower.
 \begin{verbatim}
-load accidents
-x = hwydata(:,14); %Population of states
-y = hwydata(:,4);  %Accidents per state
-mdl = fitlm(x,y);
-mdl.anova('summary')
+import seaborn as sns
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+df = sns.load_dataset('mpg')  # cars dataset
+df = df.dropna()
+
+mdl = smf.ols('mpg ~ horsepower', data=df).fit()
+print(sm.stats.anova_lm(mdl).to_string(na_rep=''))
 \end{verbatim}
 Below is the output of running the ANOVA method on the model estimate:
 \begin{verbatim}
-                  SumSq       DF      MeanSq        F         pValue  
-                __________    __    __________    ______    __________
-
-    Total       3.5776e+07    50    7.1553e+05                        
-    Model       2.9988e+07     1    2.9988e+07    253.86    5.1357e-21
-    Residual    5.7883e+06    49    1.1813e+05                        
+               df        sum_sq       mean_sq           F        PR(>F)
+horsepower    1.0  14433.077597  14433.077597  599.717741  7.031989e-81
+Residual    390.0   9385.915872     24.066451
 \end{verbatim}
 \begin{enumerate}[(a)]
 \item What are the values of $SSE$, $SSR$ and $SST$? \pts{3}
